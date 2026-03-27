@@ -1,0 +1,278 @@
+<div class="min-h-screen bg-[#F4F6F8]">
+
+  <!-- ─── Topbar ─────────────────────────────────────────────────────────── -->
+  <header class="bg-[#0D2240] text-white px-6 py-4 flex items-center justify-between shadow-lg">
+    <div class="flex items-center gap-3">
+      <img src="assets/Logo.jpeg" alt="IREUA" class="h-10 w-10 rounded-full object-cover" />
+      <div>
+        <p class="font-bold text-lg leading-none">IREUA Admin</p>
+        <p class="text-xs text-gray-400 mt-0.5">Painel de Gestão de Conteúdo</p>
+      </div>
+    </div>
+    <button (click)="logout()"
+      class="flex items-center gap-2 bg-white/10 hover:bg-white/20 px-4 py-2 rounded-lg text-sm transition-colors">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+      </svg>
+      Sair
+    </button>
+  </header>
+
+  <!-- ─── Tabs ───────────────────────────────────────────────────────────── -->
+  <div class="bg-white border-b border-gray-200 px-6">
+    <nav class="flex gap-1">
+      <button *ngFor="let tab of [
+        {id:'lideranca', label:'Liderança', icon:'👤'},
+        {id:'eventos',   label:'Eventos',   icon:'📅'},
+        {id:'rubricas',  label:'Rúbricas',  icon:'📖'},
+        {id:'oracao',    label:'Pedidos de Oração', icon:'🙏'}
+      ]"
+        (click)="tabAtiva = $any(tab.id)"
+        [class.border-b-2]="tabAtiva === tab.id"
+        [class.border-[#C9A84C]]="tabAtiva === tab.id"
+        [class.text-[#0D2240]]="tabAtiva === tab.id"
+        [class.font-semibold]="tabAtiva === tab.id"
+        [class.text-gray-500]="tabAtiva !== tab.id"
+        class="px-5 py-3.5 text-sm transition-colors hover:text-[#0D2240]">
+        {{ tab.icon }} {{ tab.label }}
+      </button>
+    </nav>
+  </div>
+
+  <main class="p-6 max-w-7xl mx-auto">
+
+    <!-- ─── Tab: Liderança ─────────────────────────────────────────────── -->
+    <div *ngIf="tabAtiva === 'lideranca'">
+      <div class="flex items-center justify-between mb-5">
+        <h2 class="text-xl font-bold text-[#0D2240]">Membros da Liderança</h2>
+        <button (click)="abrirNovoMembro()"
+          class="bg-[#C9A84C] hover:bg-[#b8943e] text-white px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2">
+          <span class="text-lg leading-none">+</span> Novo Membro
+        </button>
+      </div>
+      <div class="bg-white rounded-xl shadow overflow-hidden">
+        <table class="w-full text-sm">
+          <thead class="bg-[#0D2240] text-white">
+            <tr>
+              <th class="px-4 py-3 text-left">Nome</th>
+              <th class="px-4 py-3 text-left">Cargo</th>
+              <th class="px-4 py-3 text-left">Ordem</th>
+              <th class="px-4 py-3 text-center">Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let m of membros; let i = index"
+              [class.bg-gray-50]="i % 2 !== 0"
+              class="border-b border-gray-100 hover:bg-yellow-50 transition-colors">
+              <td class="px-4 py-3 font-medium text-[#0D2240]">{{ m.nome }}</td>
+              <td class="px-4 py-3 text-gray-600">{{ m.cargo }}</td>
+              <td class="px-4 py-3 text-gray-500">{{ m.ordemExibicao }}</td>
+              <td class="px-4 py-3 text-center flex gap-2 justify-center">
+                <button (click)="editarMembro(m)"
+                  class="bg-blue-100 text-blue-700 hover:bg-blue-200 px-3 py-1 rounded text-xs font-medium">
+                  ✏️ Editar
+                </button>
+                <button (click)="deletarMembro(m.id)"
+                  class="bg-red-100 text-red-700 hover:bg-red-200 px-3 py-1 rounded text-xs font-medium">
+                  🗑️ Remover
+                </button>
+              </td>
+            </tr>
+            <tr *ngIf="membros.length === 0">
+              <td colspan="4" class="px-4 py-8 text-center text-gray-400">Nenhum membro encontrado.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ─── Tab: Eventos ───────────────────────────────────────────────── -->
+    <div *ngIf="tabAtiva === 'eventos'">
+      <div class="flex items-center justify-between mb-5">
+        <h2 class="text-xl font-bold text-[#0D2240]">Eventos</h2>
+        <button (click)="abrirNovoEvento()"
+          class="bg-[#C9A84C] hover:bg-[#b8943e] text-white px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2">
+          <span class="text-lg leading-none">+</span> Novo Evento
+        </button>
+      </div>
+      <div class="bg-white rounded-xl shadow overflow-hidden">
+        <table class="w-full text-sm">
+          <thead class="bg-[#0D2240] text-white">
+            <tr>
+              <th class="px-4 py-3 text-left">Título</th>
+              <th class="px-4 py-3 text-left">Local</th>
+              <th class="px-4 py-3 text-left">Data</th>
+              <th class="px-4 py-3 text-center">Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let e of eventos; let i = index"
+              [class.bg-gray-50]="i % 2 !== 0"
+              class="border-b border-gray-100 hover:bg-yellow-50 transition-colors">
+              <td class="px-4 py-3 font-medium text-[#0D2240]">{{ e.titulo }}</td>
+              <td class="px-4 py-3 text-gray-600">{{ e.local }}</td>
+              <td class="px-4 py-3 text-gray-500">{{ e.dataInicio | date:'dd/MM/yyyy' }}</td>
+              <td class="px-4 py-3 text-center flex gap-2 justify-center">
+                <button (click)="editarEvento(e)"
+                  class="bg-blue-100 text-blue-700 hover:bg-blue-200 px-3 py-1 rounded text-xs font-medium">
+                  ✏️ Editar
+                </button>
+                <button (click)="deletarEvento(e.id)"
+                  class="bg-red-100 text-red-700 hover:bg-red-200 px-3 py-1 rounded text-xs font-medium">
+                  🗑️ Remover
+                </button>
+              </td>
+            </tr>
+            <tr *ngIf="eventos.length === 0">
+              <td colspan="4" class="px-4 py-8 text-center text-gray-400">Nenhum evento encontrado.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ─── Tab: Rúbricas ─────────────────────────────────────────────── -->
+    <div *ngIf="tabAtiva === 'rubricas'">
+      <div class="flex items-center justify-between mb-5">
+        <h2 class="text-xl font-bold text-[#0D2240]">Rúbricas</h2>
+        <button (click)="abrirNovaRubrica()"
+          class="bg-[#C9A84C] hover:bg-[#b8943e] text-white px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2">
+          <span class="text-lg leading-none">+</span> Nova Rúbrica
+        </button>
+      </div>
+      <div class="bg-white rounded-xl shadow overflow-hidden">
+        <table class="w-full text-sm">
+          <thead class="bg-[#0D2240] text-white">
+            <tr>
+              <th class="px-4 py-3 text-left">Título</th>
+              <th class="px-4 py-3 text-left">Categoria</th>
+              <th class="px-4 py-3 text-left">Referência</th>
+              <th class="px-4 py-3 text-center">Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let r of rubricas; let i = index"
+              [class.bg-gray-50]="i % 2 !== 0"
+              class="border-b border-gray-100 hover:bg-yellow-50 transition-colors">
+              <td class="px-4 py-3 font-medium text-[#0D2240]">{{ r.titulo }}</td>
+              <td class="px-4 py-3 text-gray-600">{{ r.categoria }}</td>
+              <td class="px-4 py-3 text-gray-500 italic">{{ r.referenciaBiblica }}</td>
+              <td class="px-4 py-3 text-center flex gap-2 justify-center">
+                <button (click)="editarRubrica(r)"
+                  class="bg-blue-100 text-blue-700 hover:bg-blue-200 px-3 py-1 rounded text-xs font-medium">
+                  ✏️ Editar
+                </button>
+                <button (click)="deletarRubrica(r.id)"
+                  class="bg-red-100 text-red-700 hover:bg-red-200 px-3 py-1 rounded text-xs font-medium">
+                  🗑️ Remover
+                </button>
+              </td>
+            </tr>
+            <tr *ngIf="rubricas.length === 0">
+              <td colspan="4" class="px-4 py-8 text-center text-gray-400">Nenhuma rúbrica encontrada.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ─── Tab: Pedidos de Oração ─────────────────────────────────────── -->
+    <div *ngIf="tabAtiva === 'oracao'">
+      <div class="flex items-center justify-between mb-5">
+        <h2 class="text-xl font-bold text-[#0D2240]">Pedidos de Oração</h2>
+        <span class="bg-[#C9A84C] text-white text-sm px-3 py-1.5 rounded-full font-medium">
+          {{ pedidos.length }} pendentes
+        </span>
+      </div>
+      <div class="grid gap-4">
+        <div *ngFor="let p of pedidos"
+          class="bg-white rounded-xl shadow p-5 flex items-start justify-between gap-4">
+          <div class="flex-1">
+            <p class="font-semibold text-[#0D2240]">{{ p.nomeSolicitante }}</p>
+            <p class="text-gray-600 mt-1 text-sm leading-relaxed">{{ p.pedido }}</p>
+            <p class="text-gray-400 text-xs mt-2">{{ p.dataEnvio | date:'dd/MM/yyyy HH:mm' }}</p>
+          </div>
+          <button (click)="marcarAtendido(p.id)"
+            class="flex-shrink-0 bg-green-100 text-green-700 hover:bg-green-200 px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap">
+            ✅ Atendido
+          </button>
+        </div>
+        <div *ngIf="pedidos.length === 0"
+          class="bg-white rounded-xl shadow p-10 text-center text-gray-400">
+          🙏 Nenhum pedido pendente. Todos foram atendidos!
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ─── Modal ─────────────────────────────────────────────────────────────── -->
+<div *ngIf="modalAberto"
+  class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 px-4">
+  <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg p-6">
+    <div class="flex items-center justify-between mb-5">
+      <h3 class="text-lg font-bold text-[#0D2240]">{{ modalTitulo }}</h3>
+      <button (click)="fecharModal()" class="text-gray-400 hover:text-gray-600 text-2xl leading-none">&times;</button>
+    </div>
+
+    <div *ngIf="msgErro" class="bg-red-50 border border-red-200 text-red-700 rounded-lg px-4 py-2 mb-4 text-sm">
+      {{ msgErro }}
+    </div>
+
+    <form [formGroup]="modalForm" (ngSubmit)="guardarModal()" class="space-y-4">
+
+      <!-- Liderança -->
+      <ng-container *ngIf="tabAtiva === 'lideranca'">
+        <div><label class="label">Nome *</label>
+          <input formControlName="nome" class="input" placeholder="Nome completo" /></div>
+        <div><label class="label">Cargo *</label>
+          <input formControlName="cargo" class="input" placeholder="Cargo/Função" /></div>
+        <div><label class="label">URL da Foto</label>
+          <input formControlName="fotoUrl" class="input" placeholder="https://..." /></div>
+        <div><label class="label">Biografia Curta</label>
+          <textarea formControlName="biografiaCurta" rows="2" class="input"></textarea></div>
+        <div><label class="label">Ordem de Exibição</label>
+          <input type="number" formControlName="ordemExibicao" class="input" /></div>
+      </ng-container>
+
+      <!-- Eventos -->
+      <ng-container *ngIf="tabAtiva === 'eventos'">
+        <div><label class="label">Título *</label>
+          <input formControlName="titulo" class="input" placeholder="Título do evento" /></div>
+        <div><label class="label">Local</label>
+          <input formControlName="local" class="input" placeholder="Local do evento" /></div>
+        <div><label class="label">Data de Início *</label>
+          <input type="date" formControlName="dataInicio" class="input" /></div>
+        <div><label class="label">Data de Fim</label>
+          <input type="date" formControlName="dataFim" class="input" /></div>
+        <div><label class="label">Descrição</label>
+          <textarea formControlName="descricao" rows="3" class="input"></textarea></div>
+      </ng-container>
+
+      <!-- Rúbricas -->
+      <ng-container *ngIf="tabAtiva === 'rubricas'">
+        <div><label class="label">Título *</label>
+          <input formControlName="titulo" class="input" placeholder="Título da rúbrica" /></div>
+        <div><label class="label">Categoria</label>
+          <input formControlName="categoria" class="input" placeholder="Ex: Família, Fé, Ministério..." /></div>
+        <div><label class="label">Referência Bíblica</label>
+          <input formControlName="referenciaBiblica" class="input" placeholder="Ex: João 3:16" /></div>
+        <div><label class="label">Conteúdo *</label>
+          <textarea formControlName="conteudo" rows="5" class="input" placeholder="Texto da rúbrica..."></textarea></div>
+      </ng-container>
+
+      <div class="flex gap-3 pt-2">
+        <button type="button" (click)="fecharModal()"
+          class="flex-1 border border-gray-300 text-gray-700 hover:bg-gray-50 py-2.5 rounded-lg text-sm font-medium transition-colors">
+          Cancelar
+        </button>
+        <button type="submit" [disabled]="modalForm.invalid"
+          class="flex-1 bg-[#C9A84C] hover:bg-[#b8943e] disabled:opacity-50 text-white py-2.5 rounded-lg text-sm font-semibold transition-colors">
+          Guardar
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,102 @@
+<!-- Hero -->
+<div class="bg-navy pt-32 pb-20 text-center">
+  <span class="section-tag text-gold/80">Conteúdo</span>
+  <h1 class="font-serif text-5xl font-bold text-white mt-2">Vida Cristã</h1>
+</div>
+
+<!-- ===== RUBRICAS DIÁRIAS ===== -->
+<section class="py-20 bg-ice-gray" id="rubricas">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+      <div>
+        <span class="section-tag">Devocionais</span>
+        <h2 class="section-title mb-0">Rubricas Diárias</h2>
+      </div>
+      <!-- Category filters -->
+      <div class="flex flex-wrap gap-2">
+        <button (click)="filtrarCategoria(undefined)"
+                [class.bg-navy]="!categoriaAtiva"
+                [class.text-white]="!categoriaAtiva"
+                class="px-4 py-1.5 rounded-full text-sm font-medium border border-navy
+                       text-navy transition-colors duration-200 hover:bg-navy hover:text-white">
+          Todos
+        </button>
+        <button *ngFor="let cat of categorias"
+                (click)="filtrarCategoria(cat)"
+                [class.bg-navy]="categoriaAtiva === cat"
+                [class.text-white]="categoriaAtiva === cat"
+                class="px-4 py-1.5 rounded-full text-sm font-medium border border-navy
+                       text-navy transition-colors duration-200 hover:bg-navy hover:text-white">
+          {{ cat }}
+        </button>
+      </div>
+    </div>
+
+    <!-- Grid -->
+    <div *ngIf="!carregando" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
+      <article *ngFor="let rubrica of rubricas" class="card flex flex-col">
+        <div class="p-6 flex-1">
+          <span *ngIf="rubrica.categoria"
+                class="text-xs font-semibold uppercase tracking-widest text-gold mb-3 block">
+            {{ rubrica.categoria }}
+          </span>
+          <h3 class="font-serif text-lg font-bold text-navy mb-3 line-clamp-2">{{ rubrica.titulo }}</h3>
+          <p class="text-gray-500 text-sm leading-relaxed line-clamp-3 mb-4">{{ rubrica.resumoConteudo }}</p>
+          <p *ngIf="rubrica.referenciaBiblica" class="text-gold/80 text-sm italic font-serif">{{ rubrica.referenciaBiblica }}</p>
+        </div>
+        <div class="px-6 pb-5 flex items-center justify-between border-t border-gray-100 pt-4">
+          <span class="text-xs text-gray-400">{{ formatarData(rubrica.dataPublicacao) }}</span>
+          <a [routerLink]="[rubrica.id]" class="text-petrol text-sm font-semibold hover:text-gold transition-colors">
+            Ler mais →
+          </a>
+        </div>
+      </article>
+    </div>
+
+    <!-- Loading skeleton -->
+    <div *ngIf="carregando" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
+      <div *ngFor="let i of [1,2,3,4,5,6]" class="card p-6 animate-pulse">
+        <div class="h-4 bg-gray-200 rounded w-1/4 mb-3"></div>
+        <div class="h-5 bg-gray-200 rounded w-3/4 mb-3"></div>
+        <div class="h-4 bg-gray-200 rounded w-full mb-2"></div>
+        <div class="h-4 bg-gray-200 rounded w-5/6"></div>
+      </div>
+    </div>
+
+    <!-- Pagination -->
+    <div *ngIf="paginacao.totalPaginas > 1" class="flex justify-center gap-2">
+      <button *ngFor="let p of paginas"
+              (click)="carregarRubricas(p)"
+              [class.bg-navy]="p === paginacao.paginaAtual"
+              [class.text-white]="p === paginacao.paginaAtual"
+              class="w-10 h-10 rounded-full border border-navy text-navy text-sm
+                     font-medium transition-colors duration-200 hover:bg-navy hover:text-white">
+        {{ p }}
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EVENTOS ===== -->
+<section class="py-20 bg-navy" id="eventos">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="text-center mb-14">
+      <span class="section-tag text-gold/80">Agenda</span>
+      <h2 class="font-serif text-3xl md:text-4xl font-bold text-white mb-3">Calendário de Eventos</h2>
+      <div class="w-12 h-0.5 bg-gold mx-auto"></div>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div *ngFor="let evento of eventos"
+           class="bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-colors duration-300">
+        <div class="flex items-baseline gap-2 mb-3">
+          <span class="font-serif text-3xl font-bold text-gold">{{ formatarEvento(evento.dataInicio).dia }}</span>
+          <span class="text-white/50 text-xs font-semibold tracking-widest">{{ formatarEvento(evento.dataInicio).mes }}</span>
+        </div>
+        <h4 class="text-white font-semibold mb-1">{{ evento.titulo }}</h4>
+        <p *ngIf="evento.local" class="text-white/50 text-sm">📍 {{ evento.local }}</p>
+        <p *ngIf="evento.descricao" class="text-white/40 text-xs mt-2 line-clamp-2">{{ evento.descricao }}</p>
+      </div>
+    </div>
+  </div>
+</section>

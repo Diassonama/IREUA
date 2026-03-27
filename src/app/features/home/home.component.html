@@ -1,0 +1,299 @@
+<!-- ===== HERO CARROSSEL ===== -->
+<section class="relative min-h-screen flex items-center overflow-hidden bg-navy select-none">
+
+  <!-- Slides background -->
+  <div class="absolute inset-0">
+    <div *ngFor="let slide of slides; let i = index"
+         class="absolute inset-0 transition-opacity duration-1000"
+         [class.opacity-100]="slideAtivo === i"
+         [class.opacity-0]="slideAtivo !== i">
+      <div class="absolute inset-0 bg-gradient-to-br" [ngClass]="slide.gradiente"></div>
+      <div class="absolute -top-40 -right-40 w-96 h-96 rounded-full bg-gold/5 blur-3xl"></div>
+      <div class="absolute -bottom-40 -left-40 w-96 h-96 rounded-full bg-white/3 blur-3xl"></div>
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full bg-white/[0.015] blur-3xl pointer-events-none"></div>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="relative z-10 w-full max-w-7xl mx-auto px-6 pt-28 pb-24">
+    <div class="grid lg:grid-cols-5 gap-12 items-center">
+
+      <!-- Left col (3/5) -->
+      <div class="lg:col-span-3">
+        <div *ngFor="let slide of slides; let i = index"
+             [style.display]="slideAtivo === i ? 'block' : 'none'">
+
+          <div class="inline-flex items-center gap-2 bg-gold/15 border border-gold/30 text-gold text-xs font-semibold tracking-widest uppercase px-4 py-2 rounded-full mb-6">
+            <span class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse"></span>
+            {{ slide.tag }}
+          </div>
+
+          <h1 class="font-serif text-5xl md:text-6xl xl:text-7xl font-bold text-white leading-[1.08] mb-6">
+            {{ slide.titulo }}<br />
+            <span class="text-gold">{{ slide.subtitulo }}</span>
+          </h1>
+
+          <blockquote class="border-l-2 border-gold/40 pl-5 mb-8 max-w-xl">
+            <p class="text-white/60 text-base md:text-lg font-light leading-relaxed italic font-serif">
+              {{ slide.versiculo }}
+            </p>
+            <cite class="block mt-2 text-gold/60 text-xs tracking-widest uppercase not-italic">
+              — {{ slide.referencia }}
+            </cite>
+          </blockquote>
+
+          <div class="flex flex-col sm:flex-row gap-3">
+            <a [routerLink]="slide.cta1Link"
+               class="inline-flex items-center justify-center gap-2 bg-gold hover:bg-[#b8943e] text-white font-semibold px-7 py-3.5 rounded-full transition-all duration-300 shadow-lg shadow-gold/25 hover:shadow-gold/50 hover:-translate-y-0.5 text-sm">
+              {{ slide.cta1Label }}
+            </a>
+            <a [routerLink]="slide.cta2Link"
+               class="inline-flex items-center justify-center gap-2 border border-white/20 hover:border-white/50 text-white/75 hover:text-white font-medium px-7 py-3.5 rounded-full transition-all duration-300 hover:bg-white/5 text-sm">
+              {{ slide.cta2Label }}
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right col (2/5) -->
+      <div class="hidden lg:flex lg:col-span-2 flex-col gap-4">
+        <!-- Stats -->
+        <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl p-7">
+          <p class="text-gold text-[10px] font-bold tracking-[0.25em] uppercase mb-5">IREUA em Números</p>
+          <div class="grid grid-cols-2 gap-5">
+            <div class="text-center py-2">
+              <p class="font-serif text-4xl font-bold text-white leading-none">22<span class="text-gold text-2xl">+</span></p>
+              <p class="text-white/40 text-[10px] mt-2 uppercase tracking-widest">Anos</p>
+            </div>
+            <div class="text-center py-2">
+              <p class="font-serif text-4xl font-bold text-gold leading-none">8</p>
+              <p class="text-white/40 text-[10px] mt-2 uppercase tracking-widest">Províncias</p>
+            </div>
+            <div class="text-center py-2">
+              <p class="font-serif text-4xl font-bold text-white leading-none">500<span class="text-gold text-2xl">+</span></p>
+              <p class="text-white/40 text-[10px] mt-2 uppercase tracking-widest">Membros</p>
+            </div>
+            <div class="text-center py-2">
+              <p class="font-serif text-4xl font-bold text-gold leading-none">12</p>
+              <p class="text-white/40 text-[10px] mt-2 uppercase tracking-widest">Pastores</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Próximo culto -->
+        <div class="bg-gold/10 border border-gold/20 rounded-2xl p-5 flex items-center gap-4">
+          <div class="w-11 h-11 rounded-xl bg-gold/20 flex items-center justify-center flex-shrink-0">
+            <span class="text-xl">🕊️</span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-gold text-[10px] font-bold uppercase tracking-widest">Próximo Culto</p>
+            <p class="text-white font-semibold text-sm mt-0.5">Domingo · 09h30</p>
+            <p class="text-white/40 text-xs">Igreja Sede · Luanda</p>
+          </div>
+          <span class="flex-shrink-0 bg-green-500/20 text-green-400 text-[10px] font-bold px-2.5 py-1 rounded-full border border-green-500/30 uppercase tracking-wide">
+            Em breve
+          </span>
+        </div>
+
+        <!-- Live card -->
+        <div class="relative overflow-hidden bg-red-900/30 border border-red-500/20 rounded-2xl p-5 flex items-center gap-4 cursor-pointer hover:bg-red-900/40 transition-colors duration-200">
+          <div class="w-11 h-11 rounded-xl bg-red-500/20 flex items-center justify-center flex-shrink-0">
+            <svg class="w-5 h-5 text-red-400 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+          <div>
+            <p class="text-red-400 text-[10px] font-bold uppercase tracking-widest">Transmissão</p>
+            <p class="text-white font-semibold text-sm mt-0.5">Assista Agora</p>
+          </div>
+          <div class="ml-auto flex items-center gap-1.5 text-red-400 text-[10px] font-bold uppercase tracking-wide">
+            <span class="w-1.5 h-1.5 bg-red-400 rounded-full animate-pulse"></span>
+            Ao Vivo
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="flex items-center gap-5 mt-14">
+      <button (click)="anterior()"
+        class="w-9 h-9 rounded-full border border-white/15 hover:border-white/40 hover:bg-white/10 flex items-center justify-center text-white/50 hover:text-white transition-all duration-200 flex-shrink-0">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+        </svg>
+      </button>
+
+      <div class="flex items-center gap-3 flex-1">
+        <span *ngFor="let slide of slides; let i = index"
+          (click)="irParaSlide(i)"
+          role="button"
+          class="h-0.5 bg-white/20 rounded-full overflow-hidden transition-all duration-500 flex-shrink-0 cursor-pointer block"
+          [class.w-16]="slideAtivo === i"
+          [class.w-8]="slideAtivo !== i">
+          <span *ngIf="slideAtivo === i"
+                class="block h-full bg-gold rounded-full"
+                [style.width.%]="progresso"></span>
+        </span>
+      </div>
+
+      <span class="text-white/30 text-xs font-mono tabular-nums flex-shrink-0">
+        {{ (slideAtivo + 1).toString().padStart(2,'0') }}&nbsp;/&nbsp;{{ slides.length.toString().padStart(2,'0') }}
+      </span>
+
+      <button (click)="proximo()"
+        class="w-9 h-9 rounded-full border border-white/15 hover:border-white/40 hover:bg-white/10 flex items-center justify-center text-white/50 hover:text-white transition-all duration-200 flex-shrink-0">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Scroll hint -->
+  <div class="absolute bottom-5 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 text-white/25 text-[10px] tracking-widest uppercase animate-bounce">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 9l-7 7-7-7"/>
+    </svg>
+    Scroll
+  </div>
+</section>
+
+<!-- ===== DESTAQUE DO DIA ===== -->
+<section class="py-20 bg-[#F4F6F8]">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="text-center mb-12">
+      <span class="section-tag">Hoje</span>
+      <h2 class="section-title">Destaque do Dia</h2>
+      <div class="w-10 h-0.5 bg-gold mx-auto mt-3"></div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="md:col-span-2 bg-white rounded-2xl shadow-sm border border-gray-100 p-8 hover:shadow-md transition-shadow duration-300" *ngIf="destaque; else skeletonCard">
+        <span class="section-tag">Devoção do Dia</span>
+        <h3 class="font-serif text-2xl font-bold text-navy mb-3 mt-2">{{ destaque.titulo }}</h3>
+        <p class="text-gray-500 leading-relaxed mb-5 line-clamp-4">{{ destaque.conteudo }}</p>
+        <p *ngIf="destaque.referenciaBiblica" class="text-gold font-semibold text-sm italic mb-5">{{ destaque.referenciaBiblica }}</p>
+        <a routerLink="/vida-crista"
+           class="inline-flex items-center gap-2 text-sm font-semibold text-navy border border-navy/20 hover:border-navy hover:bg-navy hover:text-white px-5 py-2.5 rounded-full transition-all duration-300">
+          Ler mais
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+      <ng-template #skeletonCard>
+        <div class="md:col-span-2 bg-white rounded-2xl p-8 animate-pulse border border-gray-100">
+          <div class="h-3 bg-gray-100 rounded w-1/4 mb-5"></div>
+          <div class="h-6 bg-gray-100 rounded w-3/4 mb-3"></div>
+          <div class="h-4 bg-gray-100 rounded w-full mb-2"></div>
+          <div class="h-4 bg-gray-100 rounded w-5/6 mb-2"></div>
+          <div class="h-4 bg-gray-100 rounded w-2/3"></div>
+        </div>
+      </ng-template>
+
+      <div class="flex flex-col gap-4">
+        <div *ngFor="let card of [
+          {icon:'📖', tag:'Plano de Leitura', texto:'Marcos 10 – 12', cor:'bg-navy/5'},
+          {icon:'📅', tag:'Próximo Culto',    texto:'Domingo · 09h30', cor:'bg-navy/5'},
+          {icon:'🙏', tag:'Versículo do Dia', texto:'&quot;Tudo o que for verdadeiro... pensai nessas coisas.&quot; — Fp 4:8', cor:'bg-gold/5'}
+        ]" class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 flex gap-4 items-start hover:shadow-md transition-shadow duration-300">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" [ngClass]="card.cor">
+            <span class="text-lg">{{ card.icon }}</span>
+          </div>
+          <div>
+            <span class="section-tag text-xs">{{ card.tag }}</span>
+            <p class="text-navy font-semibold text-sm mt-1" [innerHTML]="card.texto"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRÓXIMOS EVENTOS ===== -->
+<section class="py-20 bg-navy">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="text-center mb-12">
+      <span class="inline-block text-gold/70 text-xs font-bold tracking-widest uppercase mb-3">Agenda</span>
+      <h2 class="font-serif text-3xl md:text-4xl font-bold text-white mb-3">Próximos Eventos</h2>
+      <div class="w-10 h-0.5 bg-gold mx-auto"></div>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
+      <div *ngFor="let evento of eventos"
+           class="group bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 hover:border-gold/30 transition-all duration-300">
+        <div class="flex items-end gap-2 mb-4">
+          <span class="font-serif text-4xl font-bold text-gold leading-none">{{ formatarData(evento.dataInicio).dia }}</span>
+          <span class="text-white/50 text-xs font-bold tracking-widest pb-1">{{ formatarData(evento.dataInicio).mes }}</span>
+        </div>
+        <h4 class="text-white font-semibold text-sm mb-2 group-hover:text-gold transition-colors duration-200">{{ evento.titulo }}</h4>
+        <p *ngIf="evento.local" class="text-white/40 text-xs flex items-center gap-1.5">
+          <svg class="w-3 h-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>
+          {{ evento.local }}
+        </p>
+      </div>
+      <ng-container *ngIf="eventos.length === 0">
+        <div *ngFor="let i of [1,2,3,4]" class="bg-white/5 border border-white/10 rounded-2xl p-6 animate-pulse">
+          <div class="h-8 bg-white/10 rounded w-1/3 mb-4"></div>
+          <div class="h-4 bg-white/10 rounded w-3/4 mb-2"></div>
+          <div class="h-3 bg-white/10 rounded w-1/2"></div>
+        </div>
+      </ng-container>
+    </div>
+
+    <div class="text-center">
+      <a routerLink="/vida-crista" fragment="eventos"
+         class="inline-flex items-center gap-2 bg-gold hover:bg-[#b8943e] text-white font-semibold px-8 py-3.5 rounded-full transition-all duration-300 shadow-lg shadow-gold/20 hover:shadow-gold/40 hover:-translate-y-0.5">
+        Ver todos os eventos
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TRANSMISSÃO ===== -->
+<section class="py-20 bg-white">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="grid md:grid-cols-2 gap-16 items-center">
+      <div>
+        <span class="section-tag">Transmissão Online</span>
+        <h2 class="font-serif text-3xl md:text-4xl font-bold text-navy leading-tight mt-2 mb-5">
+          Assista aos Cultos<br/>
+          <em class="text-gold not-italic">de Qualquer Lugar</em>
+        </h2>
+        <p class="text-gray-500 leading-relaxed mb-8">
+          Acompanhe os nossos cultos em direto todos os domingos a partir das 09h30.
+          Partilhe com alguém que precisa da Palavra de Deus!
+        </p>
+        <div class="flex gap-4 flex-wrap">
+          <a href="#" class="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white font-semibold px-6 py-3 rounded-full transition-all duration-300 shadow-lg shadow-red-900/20 hover:-translate-y-0.5">
+            <span class="w-2 h-2 bg-white rounded-full animate-pulse"></span>YouTube
+          </a>
+          <a href="#" class="inline-flex items-center gap-2 border-2 border-navy/15 hover:border-navy text-navy font-semibold px-6 py-3 rounded-full transition-all duration-300 hover:bg-navy hover:text-white">
+            f Facebook Live
+          </a>
+        </div>
+      </div>
+      <div class="relative group cursor-pointer">
+        <div class="bg-navy rounded-3xl aspect-video flex items-center justify-center shadow-2xl overflow-hidden relative">
+          <div class="absolute inset-0 bg-gradient-to-br from-navy via-[#1a3a5c] to-navy"></div>
+          <div class="relative z-10 flex flex-col items-center">
+            <div class="w-20 h-20 rounded-full bg-gold/20 border-2 border-gold/40 flex items-center justify-center mb-4 group-hover:scale-110 group-hover:bg-gold/30 transition-all duration-300">
+              <svg class="w-8 h-8 text-gold ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+            <p class="text-white/70 font-serif text-lg">Domingo · 09h30</p>
+            <p class="text-white/40 text-xs mt-1 tracking-widest uppercase">Igreja Sede · Luanda</p>
+          </div>
+        </div>
+        <div class="absolute top-4 left-4 flex items-center gap-1.5 bg-red-600 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg">
+          <span class="w-1.5 h-1.5 bg-white rounded-full animate-pulse"></span>AO VIVO · Dom
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WhatsApp float -->
+<a href="https://wa.me/244900000000" target="_blank"
+   class="fixed bottom-6 right-6 z-50 w-14 h-14 bg-green-500 hover:bg-green-600 rounded-full flex items-center justify-center shadow-xl transition-all duration-300 hover:scale-110 hover:shadow-green-500/30"
+   aria-label="WhatsApp">
+  <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+  </svg>
+</a>

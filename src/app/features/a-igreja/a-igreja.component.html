@@ -1,0 +1,99 @@
+<!-- Page Hero -->
+<div class="bg-navy pt-32 pb-20 text-center">
+  <span class="section-tag text-gold/80">Conheça-nos</span>
+  <h1 class="font-serif text-5xl font-bold text-white mt-2">A Igreja</h1>
+</div>
+
+<!-- História -->
+<section class="py-20 bg-white">
+  <div class="max-w-4xl mx-auto px-6">
+    <span class="section-tag">Nossa História</span>
+    <h2 class="section-title">Uma História de Fé e Compromisso</h2>
+    <div class="prose prose-lg max-w-none text-gray-600 leading-relaxed">
+      <p>
+        A Igreja Reformada Evangélica Unida de Angola — IREUA — nasceu da convicção
+        de que a Palavra de Deus é a única regra de fé e prática. Fundada sobre
+        os princípios da Reforma Protestante, a IREUA tem servido fielmente à
+        comunidade angolana com pregação sólida, cuidado pastoral e amor fraternal.
+      </p>
+      <p>
+        Ao longo dos anos, temos crescido não apenas em número, mas em profundidade
+        espiritual, comprometidos com a Grande Comissão e o serviço integral ao
+        próximo.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Missão, Visão, Valores -->
+<section class="py-20 bg-ice-gray">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="text-center mb-14">
+      <span class="section-tag">Identidade</span>
+      <h2 class="section-title">Missão, Visão & Valores</h2>
+      <div class="w-12 h-0.5 bg-gold mx-auto"></div>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="card p-8 text-center">
+        <div class="text-4xl mb-4">🎯</div>
+        <h3 class="font-serif text-xl font-bold text-navy mb-3">Missão</h3>
+        <p class="text-gray-500 leading-relaxed">
+          Proclamar o Evangelho de Jesus Cristo, fazer discípulos e edificar a
+          Igreja de Deus em Angola e além-fronteiras.
+        </p>
+      </div>
+      <div class="card p-8 text-center border-t-4 border-gold">
+        <div class="text-4xl mb-4">🔭</div>
+        <h3 class="font-serif text-xl font-bold text-navy mb-3">Visão</h3>
+        <p class="text-gray-500 leading-relaxed">
+          Ser uma comunidade transformada pela graça de Deus, que transforma
+          famílias, bairros e nações pela Palavra viva.
+        </p>
+      </div>
+      <div class="card p-8 text-center">
+        <div class="text-4xl mb-4">⚖️</div>
+        <h3 class="font-serif text-xl font-bold text-navy mb-3">Valores</h3>
+        <p class="text-gray-500 leading-relaxed">
+          Fidelidade bíblica · Amor fraternal · Excelência no culto ·
+          Compromisso com a família · Serviço à comunidade.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Organigrama / Liderança -->
+<section class="py-20 bg-white">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="text-center mb-14">
+      <span class="section-tag">Liderança</span>
+      <h2 class="section-title">Organigrama da Igreja</h2>
+      <div class="w-12 h-0.5 bg-gold mx-auto"></div>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div *ngFor="let lider of lideranca"
+           class="leader-card card text-center p-6 cursor-default group">
+        <div class="relative w-28 h-28 mx-auto mb-5 overflow-hidden rounded-full ring-4 ring-gold/20 group-hover:ring-gold/60 transition-all duration-500">
+          <img
+            [src]="lider.fotoUrl || 'assets/placeholder-avatar.svg'"
+            [alt]="lider.nome"
+            class="w-full h-full object-cover"
+          />
+        </div>
+        <h4 class="font-serif text-lg font-bold text-navy mb-1">{{ lider.nome }}</h4>
+        <p class="text-gold text-sm font-semibold uppercase tracking-widest mb-3">{{ lider.cargo }}</p>
+        <p *ngIf="lider.biografiaCurta" class="text-gray-500 text-sm leading-relaxed">{{ lider.biografiaCurta }}</p>
+      </div>
+
+      <!-- Skeleton when empty -->
+      <ng-container *ngIf="lideranca.length === 0">
+        <div *ngFor="let i of [1,2,3,4,5,6]" class="card p-6 text-center animate-pulse">
+          <div class="w-28 h-28 rounded-full bg-gray-200 mx-auto mb-5"></div>
+          <div class="h-5 bg-gray-200 rounded w-3/4 mx-auto mb-2"></div>
+          <div class="h-4 bg-gray-200 rounded w-1/2 mx-auto"></div>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+</section>

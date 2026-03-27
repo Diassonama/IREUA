@@ -1,0 +1,54 @@
+<div class="min-h-screen bg-[#0D2240] flex items-center justify-center px-4">
+  <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-8">
+    <!-- Logo + Título -->
+    <div class="flex flex-col items-center mb-8">
+      <img src="assets/Logo.jpeg" alt="IREUA" class="h-16 w-16 rounded-full object-cover mb-3" />
+      <h1 class="text-2xl font-bold text-[#0D2240]">Painel Administrativo</h1>
+      <p class="text-sm text-gray-500 mt-1">IREUA — Acesso Restrito</p>
+    </div>
+
+    <!-- Erro -->
+    <div *ngIf="erro" class="bg-red-50 border border-red-200 text-red-700 rounded-lg px-4 py-3 mb-5 text-sm">
+      {{ erro }}
+    </div>
+
+    <!-- Formulário -->
+    <form [formGroup]="form" (ngSubmit)="submeter()" class="space-y-5">
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+        <input
+          type="email"
+          formControlName="email"
+          placeholder="admin@ireua.ao"
+          class="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#C9A84C] focus:border-transparent"
+        />
+        <p *ngIf="form.get('email')?.invalid && form.get('email')?.touched" class="text-red-500 text-xs mt-1">
+          Email inválido.
+        </p>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Palavra-passe</label>
+        <input
+          type="password"
+          formControlName="password"
+          placeholder="••••••••"
+          class="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#C9A84C] focus:border-transparent"
+        />
+      </div>
+
+      <button
+        type="submit"
+        [disabled]="loading || form.invalid"
+        class="w-full bg-[#C9A84C] hover:bg-[#b8943e] disabled:opacity-50 text-white font-semibold rounded-lg py-3 transition-colors duration-200"
+      >
+        <span *ngIf="!loading">Entrar</span>
+        <span *ngIf="loading">A verificar...</span>
+      </button>
+    </form>
+
+    <p class="text-center text-xs text-gray-400 mt-6">
+      © {{ 2026 }} IREUA — Todos os direitos reservados
+    </p>
+  </div>
+</div>

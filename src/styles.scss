@@ -1,0 +1,79 @@
+/* === Google Fonts === */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap');
+
+/* === Tailwind directives === */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* === Global base === */
+@layer base {
+  html { @apply font-sans scroll-smooth; }
+  body { @apply bg-ice-gray text-gray-800 antialiased; }
+  h1, h2, h3, h4 { @apply font-serif; }
+}
+
+/* === Custom components === */
+@layer components {
+
+  .btn-gold {
+    @apply inline-flex items-center gap-2 bg-gold text-white font-semibold
+           px-6 py-3 rounded-full transition-all duration-300
+           hover:bg-yellow-600 hover:shadow-lg focus:outline-none focus:ring-2
+           focus:ring-gold focus:ring-offset-2;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center gap-2 border-2 border-white text-white
+           font-semibold px-6 py-3 rounded-full transition-all duration-300
+           hover:bg-white hover:text-navy focus:outline-none;
+  }
+
+  .btn-outline-navy {
+    @apply inline-flex items-center gap-2 border-2 border-navy text-navy
+           font-semibold px-6 py-3 rounded-full transition-all duration-300
+           hover:bg-navy hover:text-white focus:outline-none;
+  }
+
+  .section-tag {
+    @apply block text-xs uppercase tracking-widest text-gold font-semibold mb-2;
+  }
+
+  .section-title {
+    @apply font-serif text-3xl md:text-4xl font-bold text-navy mb-3;
+  }
+
+  .card {
+    @apply bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow
+           duration-300 overflow-hidden;
+  }
+
+  .nav-link {
+    @apply text-sm font-medium text-gray-700 hover:text-petrol transition-colors
+           duration-200 relative after:absolute after:-bottom-1 after:left-0
+           after:w-0 after:h-0.5 after:bg-gold after:transition-all
+           after:duration-300 hover:after:w-full;
+  }
+
+  .nav-link.active {
+    @apply text-petrol after:w-full;
+  }
+
+  /* Leadership card hover effect */
+  .leader-card img {
+    @apply grayscale transition-all duration-500;
+  }
+  .leader-card:hover img {
+    @apply grayscale-0 scale-105;
+  }
+
+  /* Admin form utilities */
+  .label {
+    @apply block text-sm font-medium text-gray-700 mb-1;
+  }
+  .input {
+    @apply w-full border border-gray-300 rounded-lg px-3 py-2 text-sm
+           focus:outline-none focus:ring-2 focus:ring-[#C9A84C] focus:border-transparent
+           resize-none;
+  }
+}
